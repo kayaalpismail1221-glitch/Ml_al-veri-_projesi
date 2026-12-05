@@ -20,3 +20,8 @@ Her deneyden sonra bir satır ekleyin; başarısız denemeleri de yazın.
 | 11 | 2026-12-05 | 04_deneyler (Deney 1) | rastgele 70/15/15 | 16 sütun (PageValues YOK, tek değişiklik) | RandomForestClassifier | aynı | 0,307 | 0,399 | 0,435 | Kuralın (0,475 / 0,655) bile gerisinde; yerini ExitRates ve ürün süresi aldı |
 | 12 | 2026-12-05 | 04_deneyler (Deney 1) | rastgele 70/15/15 | 17 sütun (PageValues ile) | LogisticRegression | class_weight="balanced" | 0,609 | 0,683 | 0,648 | |
 | 13 | 2026-12-05 | 04_deneyler (Deney 1) | rastgele 70/15/15 | 16 sütun (PageValues YOK) | LogisticRegression | class_weight="balanced" | 0,586 | 0,323 | 0,410 | |
+| 14 | 2026-12-05 | 04_deneyler (Deney 2) | rastgele 70/15/15 | 16 sütun (Month YOK) | RandomForestClassifier | n_estimators=200, min_samples_leaf=10, max_features=0.3 | 0,192 | 0,721 | 0,671 | Şans 0,156 → PR-AUC/şans 4,62 |
+| 15 | 2026-12-05 | 04_deneyler (Deney 2) | zaman: Şub–Ağu → Eyl–Eki (tek değişiklik) | 16 sütun (Month YOK) | RandomForestClassifier | aynı | 0,319 | 0,729 | 0,692 | Şans 0,202 → PR-AUC/şans 3,61; val küçük (997) |
+| 16 | 2026-12-05 | 04_deneyler (Deney 2) | rastgele 70/15/15 | 16 sütun (Month YOK) | LogisticRegression | class_weight="balanced" | 0,475 | 0,670 | 0,641 | PR-AUC/şans 4,29 |
+| 17 | 2026-12-05 | 04_deneyler (Deney 2) | zaman: Şub–Ağu → Eyl–Eki | 16 sütun (Month YOK) | LogisticRegression | class_weight="balanced" | 0,654 | 0,624 | 0,649 | PR-AUC/şans 3,09; LR zamanda RF'den çok geriliyor |
+| 18 | 2026-12-05 | 04_deneyler (Deney 2) | zaman: Şub–Ağu → Eyl–Eki | PageValues | Kural: PageValues > 0 | — | — | 0,461 | 0,635 | Rastgele bölmede 0,475 / 0,655 |
