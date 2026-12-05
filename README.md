@@ -29,11 +29,14 @@
 Makine öğrenmesi açısından bu bir **ikili sınıflandırma** problemi. Hedef değişken `Revenue`: 1 = alışveriş yaptı, 0 = yapmadı.
 
 ## Ne işe yarar?
-Satın alma niyetini önceden tahmin edebilen bir model, e-ticaret sitesine şu konularda yardım eder:
+Modelin girdileri (sayfa sayıları, süreler, oranlar) oturum **bittikten sonra** hesaplanmış toplamlar. Bu yüzden model, ziyaretçi sitedeyken değil oturum bittikten sonra kullanılır. Her oturuma bir "alır" olasılığı verir; bu olasılık oturumun alıcılara ne kadar benzediğini gösterir. Bu olasılıkla e-ticaret sitesi şunları yapabilir:
 
-- **Doğru kişiye kampanya:** Alma ihtimali yüksek ama çıkmak üzere olan ziyaretçiye indirim ya da ücretsiz kargo teklifi gösterilebilir. Zaten alacak olana boşuna indirim verilmez.
-- **Kaynakları verimli kullanmak:** Canlı destek ve öneri sistemleri, alma ihtimali yüksek oturumlara yönlendirilebilir.
+- **Geri çağırma listesi:** Her gece o günün oturumları puanlanır. Alışveriş yapmamış ama alma ihtimali yüksek ziyaretçilere ertesi gün e-posta ya da reklamla indirim gösterilir.
+- **Günlük uyarı raporu:** "Alma ihtimali yüksek ama almayan" oturum sayısı her gün izlenir. Bu sayı birden artarsa ödeme sayfasında bir sorun (hata, yavaşlık, kargo ücreti) olabilir.
+- **Trafik kaynağı değerlendirmesi:** Hangi reklam ya da kaynağın alma ihtimali yüksek ziyaretçi getirdiği görülür; pazarlama bütçesi buna göre yönlendirilir.
 - **Davranışı anlamak:** Hangi gezinme davranışının alışverişle ilişkili olduğunu görmek site tasarımına yol gösterir.
+
+> Öneri formundaki kullanım senaryosu "çıkmak üzere olan ziyaretçiye kampanya göstermek"ti. Değişkenlerin oturum sonu toplamları olduğunu fark edince senaryoyu oturum sonrası kullanıma çevirdik; tahmin problemi, metrikler ve modeller aynı kaldı. Ziyaretçi sitedeyken anlık kampanya için modelin oturum sırasında güncellenen veriyle yeniden eğitilmesi gerekir.
 
 Projenin asıl amacı yalnızca yüksek bir skor almak değil. **Bu skorun gerçek hayatta da geçerli olup olmayacağını dürüstçe sınamak** istiyoruz (bkz. [Özgün katkılarımız](#özgün-katkılarımız)).
 
@@ -100,7 +103,7 @@ Doğrulama setinde lojistik regresyon 0,683, karar ağacı 0,681, Random Forest 
 
 ![Hata analizi: PageValues = 0 olan alıcılar neredeyse hiç yakalanmıyor, kaçırılan alıcıların çoğu Kasım'da](reports/figures/05_hata_analizi.png)
 
-**Sınırlamalar:** PageValues'un nasıl hesaplandığını bilmiyoruz; gerçek zamanlı bir sistemde kullanılabilirliği belirsiz. Sayfa sayıları ve süreler oturum sonunda hesaplanmış toplamlar. Veride yıl bilgisi yok ve tek bir siteden geliyor. Zaman bölmesinin doğrulama seti küçük (997 oturum). PageValues = 0 olan alıcıları ayırt edecek bilgi (ör. sepet veya ödeme sayfası) veride yok; sınıf ağırlığıyla iyileştirme denemesi işe yaramadı.
+**Sınırlamalar:** PageValues'un nasıl hesaplandığını bilmiyoruz; gerçek zamanlı bir sistemde kullanılabilirliği belirsiz. Sayfa sayıları ve süreler oturum sonunda hesaplanmış toplamlar; bu yüzden model anlık kampanya için değil, oturum sonrası kullanım için uygun. Veride yıl bilgisi yok ve tek bir siteden geliyor. Zaman bölmesinin doğrulama seti küçük (997 oturum). PageValues = 0 olan alıcıları ayırt edecek bilgi (ör. sepet veya ödeme sayfası) veride yok; sınıf ağırlığıyla iyileştirme denemesi işe yaramadı.
 
 Bütün deneyler: [`reports/deney_gunlugu.md`](reports/deney_gunlugu.md). Grafikler: [`reports/figures/`](reports/figures/).
 
