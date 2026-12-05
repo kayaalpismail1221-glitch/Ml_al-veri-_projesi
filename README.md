@@ -14,7 +14,7 @@
 | | |
 |---|---|
 | **İsmail Kayaalp** | [@kayaalpismail1221-glitch](https://github.com/kayaalpismail1221-glitch) |
-| **Ahmet Sadri Akıllı** | |
+| **Ahmet Sadri Akıllı** | [@asadriakll](https://github.com/asadriakll) |
 
 ---
 
