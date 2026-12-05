@@ -15,11 +15,11 @@ Sayılar notebook çıktılarından ve [`reports/deney_gunlugu.md`](../reports/d
 
 ## Slayt 2: Problem (Problem tanımı %15)
 - **Görev:** İkili sınıflandırma. Hedef `Revenue` (1 = alışveriş yaptı).
-- **Kullanım:** Modelin "alır" dediği ama çıkmak üzere olan ziyaretçiye kampanya göstermek.
+- **Kullanım (oturum bittikten sonra):** Her gece oturumlar puanlanır; alışveriş yapmamış ama "alır" olasılığı yüksek ziyaretçilere ertesi gün e-posta veya reklamla kampanya gösterilir. Ayrıca günlük uyarı raporu ve trafik kaynağı değerlendirmesi.
 - **Hangi hata pahalı?** Yanlış negatif (alıcıyı kaçırmak) daha pahalı; ama gerçek maliyetleri bilmediğimiz için eşiği F1 ile seçtik.
 - **Metrik:** PR-AUC (ana), F1, precision, recall. Accuracy tek başına yok.
 
-> **Konuşma notu:** Accuracy'yi neden kullanmadığımızı bir sonraki slaytta gösteriyoruz.
+> **Konuşma notu:** Öneri formunda senaryo "çıkmak üzere olan ziyaretçiye kampanya"ydı. Değişkenlerin oturum sonu toplamları olduğunu fark edince oturum sonrası kullanıma çevirdik; tahmin problemi aynı kaldı. Anlık kampanya için oturum içi veriyle yeniden eğitim gerekir. Accuracy'yi neden kullanmadığımızı bir sonraki slaytta gösteriyoruz.
 
 ---
 
