@@ -26,9 +26,9 @@ Hoca kilometre taşlarını dönem boyunca kontrol ediyor (slayt 65–66). Her h
 - **Kim ne yaptı:**
 
 ## H7–H8 (30.11 – 13.12): En az 3 model → `03_modeller.ipynb`
-- [ ] Karar ağacı ve Random Forest
-- [ ] Doğrulama setinde 3 model + 2 baseline karşılaştırma tablosu
-- [ ] PR eğrileri grafiği
+- [x] Karar ağacı ve Random Forest
+- [x] Doğrulama setinde 3 model + 2 baseline karşılaştırma tablosu
+- [x] PR eğrileri grafiği
 - **Kim ne yaptı:**
 
 ## H9–H10 (14.12 – 27.12): Ayar ve hata analizi → `04_deneyler.ipynb`, `05_hata_analizi.ipynb`
