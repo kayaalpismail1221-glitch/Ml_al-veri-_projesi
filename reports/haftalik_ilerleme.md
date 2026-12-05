@@ -41,6 +41,6 @@ Hoca kilometre taşlarını dönem boyunca kontrol ediyor (slayt 65–66). Her h
 
 ## H11–H12 (28.12 – 10.01): Final → `06_final_test.ipynb`, `sunum/`
 - [x] Test setinde tek değerlendirme
-- [ ] Tüm notebook'lar "Restart & Run All" ile hatasız çalışıyor
+- [x] Tüm notebook'lar "Restart & Run All" ile hatasız çalışıyor
 - [ ] Sunum hazır (en az 1 hata analizi slaytı)
 - **Kim ne yaptı:**
