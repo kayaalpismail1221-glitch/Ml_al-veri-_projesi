@@ -1,6 +1,6 @@
 # Veri Kartı: Online Shoppers Purchasing Intention
 
-> Slayt 29'daki "veri kartı" şablonuna göre hazırlandı. EDA ilerledikçe **Sınırlamalar** bölümünü kendi bulgularınızla doldurun.
+> Slayt 29'daki "veri kartı" şablonuna göre hazırlandı. **Sınırlamalar** bölümü EDA (`01_eda`) ve modelleme (`02`–`06`) bulgularıyla güncellendi.
 
 ## Kaynak
 - **Veri:** UCI Machine Learning Repository, dataset id **468**. https://archive.ics.uci.edu/dataset/468
