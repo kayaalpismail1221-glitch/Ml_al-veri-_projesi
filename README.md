@@ -80,6 +80,32 @@ Tüm modeller scikit-learn ile kuruluyor; derin öğrenme kullanılmıyor.
 
 ---
 
+## Sonuçlar
+Model seçimi, ayar ve eşik doğrulama setinde yapıldı. Test seti en sonda **bir kez** kullanıldı ([`06_final_test`](notebooks/06_final_test.ipynb)).
+
+| Model (test seti, 1.831 oturum, %15,6 alıcı) | PR-AUC | F1 | Precision | Recall |
+|---|---|---|---|---|
+| Baseline 1: herkese "almaz" | 0,156 | 0 | 0 | 0 |
+| Baseline 2: "PageValues > 0 ise alır" | 0,483 | 0,662 | 0,561 | 0,808 |
+| **Random Forest** (ana model, eşik 0,27) | **0,742** | **0,676** | 0,596 | 0,780 |
+| Random Forest, PageValues olmadan | 0,377 | 0,388 | 0,412 | 0,367 |
+
+Doğrulama setinde lojistik regresyon 0,683, karar ağacı 0,681, Random Forest 0,724 PR-AUC aldı ([`03_modeller`](notebooks/03_modeller.ipynb)). Random Forest'ın ayarları 5 katlı çapraz doğrulamayla seçildi; doğrulama PR-AUC'u 0,749'a çıktı ([`04_deneyler`](notebooks/04_deneyler.ipynb)). Test sonucu (0,742) doğrulamaya çok yakın.
+
+**Ne bulduk?**
+1. **En iyi model Random Forest**, ama F1'de basit "PageValues > 0" kuralını az farkla geçiyor (0,676 / 0,662). Modelin asıl üstünlüğü oturumları alma ihtimaline göre sıralamada (PR-AUC 0,742 / 0,483).
+2. **PageValues sızıntı deneyi:** PageValues çıkarılınca test PR-AUC'u 0,742'den 0,377'ye düşüyor. Modelin başarısının büyük kısmı, tahmin anında bilinip bilinmediği belirsiz tek bir değişkenden geliyor.
+3. **Zamana göre bölme:** Şubat–Ekim ile eğitilip Kasım–Aralık'ta denenen model hâlâ iyi sıralıyor (PR-AUC 0,674, şansın 3,2 katı), ama önceki aylarda seçilen eşik yeni aylara taşınmıyor: recall 0,54'e düşüyor ve F1'de kural modeli geçiyor (0,659 / 0,598). Rastgele bölme gerçek kullanımı iyimser gösteriyor.
+4. **Hata analizi:** Kaçırılan alıcıların %81'inde PageValues = 0 ve çoğu Kasım'da ([`05_hata_analizi`](notebooks/05_hata_analizi.ipynb)). Şubat, Mart ve Mayıs'taki alıcıların hiçbirinde PageValues = 0 değil; Haziran'dan sonra alıcıların %14–38'inde 0. Değişkenin hedefle ilişkisi yıl içinde değişiyor.
+
+![Hata analizi: PageValues = 0 olan alıcılar neredeyse hiç yakalanmıyor, kaçırılan alıcıların çoğu Kasım'da](reports/figures/05_hata_analizi.png)
+
+**Sınırlamalar:** PageValues'un nasıl hesaplandığını bilmiyoruz; gerçek zamanlı bir sistemde kullanılabilirliği belirsiz. Sayfa sayıları ve süreler oturum sonunda hesaplanmış toplamlar. Veride yıl bilgisi yok ve tek bir siteden geliyor. Zaman bölmesinin doğrulama seti küçük (997 oturum). PageValues = 0 olan alıcıları ayırt edecek bilgi (ör. sepet veya ödeme sayfası) veride yok; sınıf ağırlığıyla iyileştirme denemesi işe yaramadı.
+
+Bütün deneyler: [`reports/deney_gunlugu.md`](reports/deney_gunlugu.md). Grafikler: [`reports/figures/`](reports/figures/).
+
+---
+
 ## Nasıl çalışıyoruz?
 Her notebook dersteki makine öğrenmesi iş akışını adım adım izler:
 

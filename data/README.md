@@ -46,6 +46,11 @@
 - **PageValues:** Oturumların %77,9'unda 0. Revenue ile korelasyonu 0,49, diğer tüm değişkenlerden çok daha güçlü; alıcıların %19,4'ünde ise 0. Sızıntı şüphesi sürüyor.
 - **Birbirine çok benzeyen değişkenler:** BounceRates–ExitRates (0,91), ProductRelated–ProductRelated_Duration (0,86).
 
+### Modelleme sırasında ortaya çıkan bulgular (`02`–`06`)
+- **PageValues'un hedefle ilişkisi aylara göre değişiyor:** Şubat, Mart ve Mayıs'taki alıcıların hiçbirinde PageValues = 0 değil; Haziran'dan sonra alıcıların %14–38'inde 0 (Kasım'da %32). Bunun nedeni veride yok (olası açıklama: Google Analytics ölçüm ayarlarının yıl içinde değişmesi). Modeller bu yüzden PageValues = 0 olan alıcıları neredeyse hiç yakalayamıyor (`05_hata_analizi`).
+- **Modelin başarısı büyük ölçüde PageValues'a dayanıyor:** Random Forest'ın test PR-AUC'u PageValues ile 0,742, PageValues olmadan 0,377 (`04_deneyler`, `06_final_test`).
+- **Zaman içinde kayma:** Önceki aylarla eğitilen model sonraki aylarda iyi sıralıyor ama önceki aylarda seçilen karar eşiği yeni aylara taşınmıyor (Kasım–Aralık'ta recall 0,54). Model gerçek kullanımda düzenli olarak güncellenmeli (`06_final_test`).
+
 ## Uygun kullanım
 - **Uygun:** Ders projesi; sınıflandırma, dengesiz veri, sızıntı ve zaman bölmesi denemeleri.
 - **Uygun değil:** Bireysel kullanıcı hakkında çıkarım (veri anonim ve kullanıcı kimliği içermez).
