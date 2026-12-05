@@ -84,6 +84,38 @@ def plot_confusion(y_true, p_buy, threshold, title="", save_as=None):
     return fig
 
 
+def group_errors(errors, column):
+    """Hata analizi (slayt 50): hatalar bir alt grupta mı toplanıyor?
+
+    errors : doğrulama satırları; 'hata_turu' sütunu olmalı
+             ("doğru" / "yanlış pozitif" / "yanlış negatif")
+    column : gruplanacak sütun (ör. "VisitorType", "Month")
+
+    Her grup için oturum ve alıcı sayısı, alışveriş oranı, hata oranı,
+    yakalanan alıcı oranı (recall), kaçırılan alıcı (FN) ve yanlış alarm (FP) sayısı.
+    """
+    flags = pd.DataFrame({
+        "grup": errors[column],
+        "alici": errors[config.TARGET],
+        "hatali": errors["hata_turu"] != "doğru",
+        "FN": errors["hata_turu"] == "yanlış negatif",
+        "FP": errors["hata_turu"] == "yanlış pozitif",
+    })
+    grouped = flags.groupby("grup")
+    table = pd.DataFrame({
+        "oturum": grouped.size(),
+        "alıcı": grouped["alici"].sum(),
+        "alışveriş oranı": grouped["alici"].mean(),
+        "hata oranı": grouped["hatali"].mean(),
+        "kaçırılan alıcı (FN)": grouped["FN"].sum(),
+        "yanlış alarm (FP)": grouped["FP"].sum(),
+    })
+    # yakalanan alıcı oranı = grubun recall'u (alıcısı olmayan grupta tanımsız)
+    table["recall"] = 1 - table["kaçırılan alıcı (FN)"] / table["alıcı"]
+    table.index.name = column
+    return table.round(3)
+
+
 def save_figure(fig, file_name):
     """Grafiği reports/figures/ altına kaydeder (sunumda kullanmak için)."""
     if file_name:
