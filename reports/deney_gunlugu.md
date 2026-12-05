@@ -27,3 +27,15 @@ Her deneyden sonra bir satır ekleyin; başarısız denemeleri de yazın.
 | 18 | 2026-12-05 | 04_deneyler (Deney 2) | zaman: Şub–Ağu → Eyl–Eki | PageValues | Kural: PageValues > 0 | — | — | 0,461 | 0,635 | Rastgele bölmede 0,475 / 0,655 |
 | 19 | 2026-12-05 | 05_hata_analizi | rastgele 70/15/15 | 17 sütun | RandomForestClassifier (final, 04) | config.FINAL_RF_PARAMS | 0,270 | 0,749 | 0,674 | Hata analizi: 143 FP, 68 FN; PV = 0 olan 59 alıcının 4'ü yakalandı; FN'lerin 43'ü Kasım |
 | 20 | 2026-12-05 | 05_hata_analizi | rastgele 70/15/15 | 17 sütun | RandomForestClassifier | + class_weight="balanced_subsample" (tek değişiklik) | 0,701 | 0,742 | 0,685 | BAŞARISIZ: PV = 0 grubunda yakalanan alıcı 4 → 0; model değiştirilmedi |
+
+## Test seti (06_final_test, bir kez)
+Seçimler 04_deneyler Adım 4'te sabitlendi (`src/config.py` → `FINAL_...`). Model eğitim + doğrulama ile yeniden eğitildi. Bu sonuçlara bakıp hiçbir seçim değiştirilmedi.
+
+| # | Tarih | Bölme | Özellikler | Model | Eşik | PR-AUC (test) | F1 (test) | Precision | Recall | Not |
+|---|---|---|---|---|---|---|---|---|---|---|
+| T1 | 2026-12-05 | rastgele (eğitim+doğrulama → test, 1.831) | 17 sütun | RF (ana model) | 0,270 | 0,742 | 0,676 | 0,596 | 0,780 | Doğrulama 0,749 / 0,674 ile tutarlı |
+| T2 | 2026-12-05 | rastgele | PageValues | Kural: PageValues > 0 | — | 0,483 | 0,662 | 0,561 | 0,808 | |
+| T3 | 2026-12-05 | rastgele | — | Herkese "almaz" | — | 0,156 | 0,000 | 0,000 | 0,000 | Accuracy 0,844 |
+| T4 | 2026-12-05 | rastgele | 16 sütun (PageValues YOK) | RF | 0,307 | 0,377 | 0,388 | 0,412 | 0,367 | Sızıntı deneyi testte de geçerli |
+| T5 | 2026-12-05 | zaman: Şub–Eki → Kas–Ara (4.688) | 16 sütun (Month YOK) | RF | 0,319 | 0,674 | 0,598 | 0,668 | 0,542 | PV = 0 olan 285 alıcının hiçbiri yakalanmadı |
+| T6 | 2026-12-05 | zaman: Şub–Eki → Kas–Ara | PageValues | Kural: PageValues > 0 | — | 0,498 | 0,659 | 0,617 | 0,708 | Zaman testinde F1'de RF'yi geçti |
