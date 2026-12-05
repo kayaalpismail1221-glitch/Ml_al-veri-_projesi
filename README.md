@@ -118,7 +118,7 @@ Notebook'lardaki her adım dört parçadan oluşuyor:
 | [`02_baseline`](notebooks/02_baseline.ipynb) | H5–H6 | Bölmeler, Pipeline, iki baseline, lojistik regresyon | ✅ Adım 0–10 tamam |
 | [`03_modeller`](notebooks/03_modeller.ipynb) | H7–H8 | Karar ağacı, Random Forest, 3 modelin karşılaştırılması | ✅ Adım 0–9 tamam |
 | [`04_deneyler`](notebooks/04_deneyler.ipynb) | H9–H10 | Hiperparametre, eşik, PageValues ve zaman bölmesi deneyleri | ✅ Adım 0–4 tamam |
-| [`05_hata_analizi`](notebooks/05_hata_analizi.ipynb) | H9–H10 | Yanlış tahminler hangi alt gruplarda toplanıyor? | ⬜ |
+| [`05_hata_analizi`](notebooks/05_hata_analizi.ipynb) | H9–H10 | Yanlış tahminler hangi alt gruplarda toplanıyor? | ✅ Adım 0–5 tamam |
 | [`06_final_test`](notebooks/06_final_test.ipynb) | H11–H12 | Test setinde tek değerlendirme, sunum | ⬜ |
 
 Haftalık ayrıntı [`reports/haftalik_ilerleme.md`](reports/haftalik_ilerleme.md)'de. Commit geçmişi her adımın ne zaman yapıldığını gösterir.

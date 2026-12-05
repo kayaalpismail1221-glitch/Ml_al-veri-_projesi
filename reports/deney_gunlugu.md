@@ -25,3 +25,5 @@ Her deneyden sonra bir satır ekleyin; başarısız denemeleri de yazın.
 | 16 | 2026-12-05 | 04_deneyler (Deney 2) | rastgele 70/15/15 | 16 sütun (Month YOK) | LogisticRegression | class_weight="balanced" | 0,475 | 0,670 | 0,641 | PR-AUC/şans 4,29 |
 | 17 | 2026-12-05 | 04_deneyler (Deney 2) | zaman: Şub–Ağu → Eyl–Eki | 16 sütun (Month YOK) | LogisticRegression | class_weight="balanced" | 0,654 | 0,624 | 0,649 | PR-AUC/şans 3,09; LR zamanda RF'den çok geriliyor |
 | 18 | 2026-12-05 | 04_deneyler (Deney 2) | zaman: Şub–Ağu → Eyl–Eki | PageValues | Kural: PageValues > 0 | — | — | 0,461 | 0,635 | Rastgele bölmede 0,475 / 0,655 |
+| 19 | 2026-12-05 | 05_hata_analizi | rastgele 70/15/15 | 17 sütun | RandomForestClassifier (final, 04) | config.FINAL_RF_PARAMS | 0,270 | 0,749 | 0,674 | Hata analizi: 143 FP, 68 FN; PV = 0 olan 59 alıcının 4'ü yakalandı; FN'lerin 43'ü Kasım |
+| 20 | 2026-12-05 | 05_hata_analizi | rastgele 70/15/15 | 17 sütun | RandomForestClassifier | + class_weight="balanced_subsample" (tek değişiklik) | 0,701 | 0,742 | 0,685 | BAŞARISIZ: PV = 0 grubunda yakalanan alıcı 4 → 0; model değiştirilmedi |

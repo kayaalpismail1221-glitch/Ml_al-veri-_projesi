@@ -36,7 +36,7 @@ Hoca kilometre taşlarını dönem boyunca kontrol ediyor (slayt 65–66). Her h
 - [x] Eşik seçimi (doğrulama setinde)
 - [x] Deney 1: PageValues'lu / PageValues'suz
 - [x] Deney 2: rastgele bölme / zamana göre bölme
-- [ ] Hata analizi: yanlış tahminler hangi gruplarda toplanıyor?
+- [x] Hata analizi: yanlış tahminler hangi gruplarda toplanıyor?
 - **Kim ne yaptı:**
 
 ## H11–H12 (28.12 – 10.01): Final → `06_final_test.ipynb`, `sunum/`
