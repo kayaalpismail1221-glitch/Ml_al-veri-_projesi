@@ -32,10 +32,10 @@ Hoca kilometre taşlarını dönem boyunca kontrol ediyor (slayt 65–66). Her h
 - **Kim ne yaptı:**
 
 ## H9–H10 (14.12 – 27.12): Ayar ve hata analizi → `04_deneyler.ipynb`, `05_hata_analizi.ipynb`
-- [ ] Hiperparametre ayarı (doğrulama seti veya çapraz doğrulama)
-- [ ] Eşik seçimi (doğrulama setinde)
-- [ ] Deney 1: PageValues'lu / PageValues'suz
-- [ ] Deney 2: rastgele bölme / zamana göre bölme
+- [x] Hiperparametre ayarı (doğrulama seti veya çapraz doğrulama)
+- [x] Eşik seçimi (doğrulama setinde)
+- [x] Deney 1: PageValues'lu / PageValues'suz
+- [x] Deney 2: rastgele bölme / zamana göre bölme
 - [ ] Hata analizi: yanlış tahminler hangi gruplarda toplanıyor?
 - **Kim ne yaptı:**
 

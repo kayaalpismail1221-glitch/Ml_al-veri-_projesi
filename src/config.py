@@ -38,3 +38,11 @@ TIME_SPLIT = {
     "val": ["Sep", "Oct"],
     "test": ["Nov", "Dec"],
 }
+
+# --- Final seçimleri (04_deneyler, Adım 4) ---
+# Hepsi eğitim / doğrulama verisiyle seçildi. 05 ve 06 bu değerleri kullanır.
+# Test sonucuna bakıp DEĞİŞTİRİLMEZ (slayt 34).
+FINAL_RF_PARAMS = {"n_estimators": 200, "min_samples_leaf": 10, "max_features": 0.3}
+FINAL_THRESHOLD = 0.270          # ana model: rastgele bölme, 17 özellik
+FINAL_THRESHOLD_NO_PV = 0.307    # ikincil: rastgele bölme, PageValues olmadan
+FINAL_THRESHOLD_TIME = 0.319     # ikincil: zaman bölmesi, Month olmadan
