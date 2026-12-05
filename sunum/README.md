@@ -15,3 +15,5 @@ Sunum süresini hocaya sorun. Puanlamaya göre önerilen akış (sunum %10, ama 
 Not: GitHub'da PageValues'lu/PageValues'suz karşılaştırma yapan benzer bir çalışma var (Alikhalili56/shopper-intent-api). Sunumda bunu kendiniz söyleyin ve sizin eklediklerinizi (zaman bölmesi, kural baseline'ı, hata analizi) vurgulayın.
 
 Figürler: `reports/figures/`.
+
+**Slayt slayt taslak (içerik, grafik, konuşma notu):** [`sunum.md`](sunum.md)
