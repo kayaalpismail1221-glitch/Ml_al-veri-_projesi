@@ -4,7 +4,7 @@
 > Bu projede bu soruyu, ziyaretçinin sitede gezinme davranışından makine öğrenmesiyle tahmin ediyoruz.
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3+-F7931E?logo=scikitlearn&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikitlearn&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Lab-F37626?logo=jupyter&logoColor=white)
 ![Veri lisansı](https://img.shields.io/badge/veri-CC%20BY%204.0-lightgrey)
 
