@@ -18,11 +18,11 @@ Hoca kilometre taşlarını dönem boyunca kontrol ediyor (slayt 65–66). Her h
 - **Kim ne yaptı:**
 
 ## H5–H6 (16.11 – 29.11): Baseline ve ilk metrik → `02_baseline.ipynb`
-- [ ] Rastgele ve zamana göre bölmeler kuruldu, boyutları ve sınıf oranları raporlandı
-- [ ] Pipeline kuruldu (ölçekleme + one-hot sadece eğitimde fit)
-- [ ] Baseline 1: herkese "almaz"
-- [ ] Baseline 2: "PageValues > 0 ise alır"
-- [ ] Lojistik regresyon, PR-AUC ve F1
+- [x] Rastgele ve zamana göre bölmeler kuruldu, boyutları ve sınıf oranları raporlandı
+- [x] Pipeline kuruldu (ölçekleme + one-hot sadece eğitimde fit)
+- [x] Baseline 1: herkese "almaz"
+- [x] Baseline 2: "PageValues > 0 ise alır"
+- [x] Lojistik regresyon, PR-AUC ve F1
 - **Kim ne yaptı:**
 
 ## H7–H8 (30.11 – 13.12): En az 3 model → `03_modeller.ipynb`
