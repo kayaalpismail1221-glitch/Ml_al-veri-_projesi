@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_CSV = ROOT / "data" / "raw" / "online_shoppers_intention.csv"
 PROCESSED_DIR = ROOT / "data" / "processed"
 FIG_DIR = ROOT / "reports" / "figures"
+PRED_DIR = ROOT / "reports" / "tahminler"   # 06'daki test tahminleri (csv)
 
 # --- Tekrarlanabilirlik (slayt 51) ---
 RANDOM_STATE = 42
