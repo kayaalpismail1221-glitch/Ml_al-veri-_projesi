@@ -46,3 +46,9 @@ FINAL_RF_PARAMS = {"n_estimators": 200, "min_samples_leaf": 10, "max_features": 
 FINAL_THRESHOLD = 0.270          # ana model: rastgele bölme, 17 özellik
 FINAL_THRESHOLD_NO_PV = 0.307    # ikincil: rastgele bölme, PageValues olmadan
 FINAL_THRESHOLD_TIME = 0.319     # ikincil: zaman bölmesi, Month olmadan
+
+# --- Diğer modellerin doğrulamada seçilen eşikleri (02 ve 03) ---
+# 04_deneyler Adım 5'teki 5 katlı karşılaştırmada her model kendi eşiğiyle ölçülür.
+# Orada yeniden seçilmez; doğrulamada F1'i en yüksek yapan değerler.
+THRESHOLD_LR = 0.609     # 02, Adım 9: lojistik regresyon (class_weight="balanced")
+THRESHOLD_TREE = 0.333   # 03, Adım 4: karar ağacı (max_depth=5)
