@@ -53,3 +53,4 @@ FINAL_THRESHOLD_TIME = 0.319     # ikincil: zaman bölmesi, Month olmadan
 # Orada yeniden seçilmez; doğrulamada F1'i en yüksek yapan değerler.
 THRESHOLD_LR = 0.609     # 02, Adım 9: lojistik regresyon (class_weight="balanced")
 THRESHOLD_TREE = 0.333   # 03, Adım 4: karar ağacı (max_depth=5)
+THRESHOLD_GB = 0.280     # 03, Adım 10: Gradient Boosting (varsayılan ayarlar, sonradan eklendi)
