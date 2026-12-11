@@ -12,14 +12,12 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from . import config
 
 
-def make_preprocessor(num_cols=None, cat_cols=None, scale=True, dense=False):
+def make_preprocessor(num_cols=None, cat_cols=None, scale=True):
     """Ön işleme nesnesini oluşturur (henüz fit edilmez).
 
     num_cols : ölçeklenecek sayısal sütunlar (varsayılan: config.NUM_COLS)
     cat_cols : one-hot yapılacak kategorik sütunlar (varsayılan: config.CAT_COLS)
     scale    : False verilirse sayısal sütunlar olduğu gibi geçer (ağaç modelleri ölçeklemeye ihtiyaç duymaz)
-    dense    : True verilirse çıktı seyrek değil yoğun matris olur
-               (HistGradientBoostingClassifier seyrek matris kabul etmiyor; sütunlar aynı kalır)
     """
     if num_cols is None:
         num_cols = config.NUM_COLS
@@ -32,7 +30,7 @@ def make_preprocessor(num_cols=None, cat_cols=None, scale=True, dense=False):
         num_step = "passthrough"
 
     # handle_unknown="ignore": eğitimde görülmeyen bir kategori gelirse hata verme, sıfır yaz
-    cat_step = OneHotEncoder(handle_unknown="ignore", sparse_output=not dense)
+    cat_step = OneHotEncoder(handle_unknown="ignore")
 
     return ColumnTransformer([
         ("sayisal", num_step, num_cols),
