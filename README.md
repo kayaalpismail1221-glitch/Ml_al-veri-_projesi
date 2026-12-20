@@ -165,12 +165,11 @@ Notebook'ları sırayla (01 → 06) açın. Her biri "Restart & Run All" ile ba�
 ## Klasör yapısı
 ```
 data/        veri kartı; ham veri (repoda yok, betikle indirilir) ve işlenmiş veri
-docs/        proje öneri formu, ders kriterlerinin özeti
+docs/        proje öneri formu
 notebooks/   01–06 arası adım adım notebook'lar
 src/         ortak kod: ayarlar, temizleme ve bölme, ön işleme, kural baseline'ı, metrikler
 scripts/     veri indirme betiği
 reports/     deney günlüğü, haftalık ilerleme, figürler
-sunum/       final sunumu
 ```
 
 ## Kaynaklar
